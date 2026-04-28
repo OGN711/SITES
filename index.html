@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Полезные каналы — подборка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e9eef5;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #2c3e66;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e293b, #2d4a8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+
+        .subhead {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 1px solid #eef2f8;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #dce5f0;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+            color: #334155;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: #3b6e9e;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .telegram-link {
+            font-family: monospace;
+            font-size: 0.8rem;
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 16px;
+            display: inline-block;
+            word-break: break-all;
+            color: #2c5282;
+        }
+
+        .footer {
+            text-align: center;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+        }
+
+        .note {
+            background: #eef2ff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 720px;
+            margin: 2rem auto 0;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .grid {
+                gap: 1rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">📡 подборка каналов</div>
+        <h1>О чём молчат ленты</h1>
+        <div class="subhead">
+            Коротко, по делу, без шума. Выберите то, что вас зацепит.
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- 1. Новости без оркестра -->
+        <a href="https://t.me/bezorkestra_info" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">📰</div>
+            <div class="card-title">Новости без оркестра</div>
+            <div class="card-desc">
+                Краткая суть текущих событий — без воды и пафоса. Для тех, кто хочет быть в курсе за 2 минуты.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/bezorkestra_info</span>
+            </div>
+        </a>
+
+        <!-- 2. Prosto FIT - ЗОЖ и Фитнес -->
+        <a href="https://t.me/prostofitt" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">🌿</div>
+            <div class="card-title">Prosto FIT</div>
+            <div class="card-desc">
+                ЗОЖ и фитнес без фанатизма, реальные тренды, питание и движение. Понятно, приятно, вдохновляюще.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/prostofitt</span>
+            </div>
+        </a>
+
+        <!-- 3. Прогноз курсов валют и активов -->
+        <a href="https://t.me/Forexrate711" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">💱</div>
+            <div class="card-title">Прогноз курсов валют и активов</div>
+            <div class="card-desc">
+                Прогноз курсов валют, золота и других активов. Спокойный взгляд на рынки без истерик.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/Forexrate711</span>
+            </div>
+        </a>
+
+        <!-- 4. Arena Stadium - Бокс и MMA -->
+        <a href="https://t.me/arenammaboxing" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">🥊</div>
+            <div class="card-title">Arena Stadium</div>
+            <div class="card-desc">
+                Бокс и MMA: новости, обзоры боёв, результаты турниров и яркие моменты из мира единоборств.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/arenammaboxing</span>
+            </div>
+        </a>
+
+        <!-- 5. Auto Next - Авто новости и советы -->
+        <a href="https://t.me/autonextnews" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">🚗</div>
+            <div class="card-title">Auto Next</div>
+            <div class="card-desc">
+                Авто новости и полезные советы для водителей. Новинки, обзоры, лаконично и по делу.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/autonextnews</span>
+            </div>
+        </a>
+
+        <!-- 6. Gadget Gazebo - Гаджеты и технологии -->
+        <a href="https://t.me/gadgetgazebo" target="_blank" rel="noopener noreferrer" class="card">
+            <div class="card-icon">📱</div>
+            <div class="card-title">Gadget Gazebo</div>
+            <div class="card-desc">
+                Гаджеты и технологии: железо, софт, новинки электроники. Без хайпа, но с интересом к деталям.
+            </div>
+            <div class="card-meta">
+                <span>🔗</span> <span class="telegram-link">t.me/gadgetgazebo</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="note">
+        ✨ Все ссылки ведут в Telegram — нажмите на карточку, чтобы перейти и подписаться, если тема близка.
+    </div>
+
+    <div class="footer">
+        просто полезные каналы · без спама и навязчивой рекламы
+    </div>
+</div>
+</body>
+</html>
