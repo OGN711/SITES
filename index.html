@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Полезные каналы — подборка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f5f7fb;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #e9eef5;
+            padding: 0.3rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #2c3e66;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e293b, #2d4a8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+        .subhead {
+            font-size: 1.15rem;
+            color: #475569;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 3rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem 1.5rem 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border: 1px solid #eef2f8;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #dce5f0;
+        }
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        .card-desc {
+            color: #334155;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+        }
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: #3b6e9e;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+        .telegram-link {
+            font-family: monospace;
+            font-size: 0.8rem;
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 16px;
+            display: inline-block;
+            word-break: break-all;
+            color: #2c5282;
+        }
+        .footer {
+            text-align: center;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+        }
+        .note {
+            background: #eef2ff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            text-align: center;
+            max-width: 720px;
+            margin: 2rem auto 0;
+        }
+        .secret-stats {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.65rem;
+            color: #cbd5e1;
+            letter-spacing: 0.3px;
+            font-family: monospace;
+            user-select: none;
+            line-height: 1.4;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 0.8rem;
+            display: flex;
+        }
+        .secret-stats span {
+            display: inline-block;
+            cursor: default;
+            white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+            body { padding: 1rem; }
+            .grid { gap: 1rem; }
+            .card { padding: 1.3rem; }
+            h1 { font-size: 1.7rem; }
+            .secret-stats { font-size: 0.55rem; gap: 0.3rem 0.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="badge">📡 подборка каналов</div>
+        <h1>О чём молчат ленты</h1>
+        <div class="subhead">Коротко, по делу, без шума. Выберите то, что вас зацепит.</div>
+    </div>
+    <div class="grid" id="cardsGrid"></div>
+    <div class="note">✨ Все ссылки ведут в Telegram — нажмите на карточку, чтобы перейти и подписаться, если тема близка.</div>
+    <div class="footer">просто полезные каналы · без спама и навязчивой рекламы</div>
+    <div class="secret-stats" id="secretStats"><span>загрузка...</span></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    // Данные каналов (всегда отображаются, даже если Supabase не работает)
+    const channels = [
+        { id: 1, icon: "📰", title: "Новости без оркестра", short: "БезОрк", desc: "Краткая суть текущих событий — без воды и пафоса. Для тех, кто хочет быть в курсе за 2 минуты.", link: "https://t.me/bezorkestra_info", linkDisplay: "t.me/bezorkestra_info" },
+        { id: 2, icon: "🌿", title: "Prosto FIT", short: "FIT", desc: "ЗОЖ и фитнес без фанатизма, реальные тренды, питание и движение. Понятно, приятно, вдохновляюще.", link: "https://t.me/prostofitt", linkDisplay: "t.me/prostofitt" },
+        { id: 3, icon: "💱", title: "Прогноз курсов валют и активов", short: "Курсы", desc: "Прогноз курсов валют, золота и других активов. Спокойный взгляд на рынки без истерик.", link: "https://t.me/Forexrate711", linkDisplay: "t.me/Forexrate711" },
+        { id: 4, icon: "🥊", title: "Arena Stadium", short: "Arena", desc: "Бокс и MMA: новости, обзоры боёв, результаты турниров и яркие моменты из мира единоборств.", link: "https://t.me/arenammaboxing", linkDisplay: "t.me/arenammaboxing" },
+        { id: 5, icon: "🚗", title: "Auto Next", short: "Auto", desc: "Авто новости и полезные советы для водителей. Новинки, обзоры, лаконично и по делу.", link: "https://t.me/autonextnews", linkDisplay: "t.me/autonextnews" },
+        { id: 6, icon: "📱", title: "Gadget Gazebo", short: "Gadget", desc: "Гаджеты и технологии: железо, софт, новинки электроники. Без хайпа, но с интересом к деталям.", link: "https://t.me/gadgetgazebo", linkDisplay: "t.me/gadgetgazebo" }
+    ];
+
+    // Глобальные переменные
+    let supabaseClient = null;
+    let useLocalFallback = false;  // если Supabase не работает, используем localStorage
+
+    // Инициализация Supabase
+    try {
+        if (window.supabase) {
+            const SUPABASE_URL = 'https://fsubdjsauzarjwajzeas.supabase.co';
+            const SUPABASE_ANON_KEY = 'sb_publishable_1KlQQV2bEos0hJ0OTNLSzQ_COzifW-n';
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            console.log('Supabase инициализирован');
+        } else {
+            console.warn('Supabase JS не загрузился, используем локальный fallback');
+            useLocalFallback = true;
+        }
+    } catch (err) {
+        console.error('Ошибка инициализации Supabase:', err);
+        useLocalFallback = true;
+    }
+
+    // --- Функции счётчиков с fallback на localStorage ---
+    async function getAllCounts() {
+        if (useLocalFallback || !supabaseClient) {
+            // Локальный fallback
+            const counts = {};
+            for (let i = 1; i <= 6; i++) {
+                const key = `click_${i}`;
+                const val = localStorage.getItem(key);
+                counts[i] = val ? parseInt(val, 10) : 0;
+            }
+            return counts;
+        }
+
+        try {
+            const { data, error } = await supabaseClient
+                .from('click_counts')
+                .select('id, count')
+                .in('id', [1,2,3,4,5,6]);
+            if (error) throw error;
+            const map = {};
+            data.forEach(item => { map[item.id] = item.count; });
+            return map;
+        } catch (err) {
+            console.error('Ошибка загрузки из Supabase, переключаемся на localStorage:', err);
+            useLocalFallback = true;
+            return getAllCounts(); // рекурсивно вызовем локальную версию
+        }
+    }
+
+    async function incrementCount(channelId) {
+        if (useLocalFallback || !supabaseClient) {
+            const key = `click_${channelId}`;
+            let current = localStorage.getItem(key);
+            current = current ? parseInt(current, 10) : 0;
+            const newValue = current + 1;
+            localStorage.setItem(key, newValue);
+            return newValue;
+        }
+
+        try {
+            // Оптимистичное обновление: сначала получаем текущее значение
+            const { data: currentData, error: fetchError } = await supabaseClient
+                .from('click_counts')
+                .select('count')
+                .eq('id', channelId)
+                .single();
+            if (fetchError) throw fetchError;
+            const newValue = (currentData?.count || 0) + 1;
+            const { error: updateError } = await supabaseClient
+                .from('click_counts')
+                .update({ count: newValue })
+                .eq('id', channelId);
+            if (updateError) throw updateError;
+            return newValue;
+        } catch (err) {
+            console.error('Ошибка обновления Supabase, переключаемся на localStorage:', err);
+            useLocalFallback = true;
+            return incrementCount(channelId); // повтор с локальным
+        }
+    }
+
+    // --- Отрисовка карточек (гарантированно работает) ---
+    function renderCards() {
+        const grid = document.getElementById('cardsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        
+        channels.forEach(ch => {
+            const card = document.createElement('a');
+            card.href = ch.link;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            card.className = "card";
+            card.innerHTML = `
+                <div class="card-icon">${ch.icon}</div>
+                <div class="card-title">${ch.title}</div>
+                <div class="card-desc">${ch.desc}</div>
+                <div class="card-meta">
+                    <span>🔗</span>
+                    <span class="telegram-link">${ch.linkDisplay}</span>
+                </div>
+            `;
+            // Обработчик клика
+            card.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const newCount = await incrementCount(ch.id);
+                if (newCount !== null) {
+                    updateSingleStat(ch.id, newCount);
+                }
+                window.open(ch.link, '_blank');
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    // Обновление одного счётчика внизу
+    function updateSingleStat(channelId, newCount) {
+        const statsDiv = document.getElementById('secretStats');
+        if (!statsDiv) return;
+        const allSpans = statsDiv.querySelectorAll('span');
+        if (allSpans[channelId - 1]) {
+            const shortName = channels[channelId - 1].short;
+            allSpans[channelId - 1].innerHTML = `${shortName} ${newCount}`;
+        } else {
+            refreshAllCountsDisplay();
+        }
+    }
+
+    async function refreshAllCountsDisplay() {
+        const statsDiv = document.getElementById('secretStats');
+        if (!statsDiv) return;
+        statsDiv.innerHTML = '<span>···</span>';
+        
+        const countsMap = await getAllCounts();
+        let html = '';
+        channels.forEach(ch => {
+            const count = countsMap[ch.id] ?? 0;
+            html += `<span title="${ch.title}">${ch.short} ${count}</span> `;
+        });
+        statsDiv.innerHTML = html;
+    }
+
+    // Запуск
+    renderCards();
+    refreshAllCountsDisplay();
+</script>
+</body>
+</html>
